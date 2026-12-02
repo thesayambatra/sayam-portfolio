@@ -273,6 +273,11 @@ function Hero() {
                 style={{ background: "rgba(255,255,255,0.05)", border: "1px solid #1e2d3d", color: "#f1f5f9" }}>
                 <Mail size={15} /> Get in Touch
               </a>
+              <a href="/Resume-Sayam-Batra.pdf" download="Resume-Sayam-Batra.pdf"
+                className="px-6 py-3 rounded-lg font-semibold text-sm transition-all hover:scale-105 flex items-center gap-2"
+                style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.3)", color: "#34d399" }}>
+                <Download size={15} /> Resume
+              </a>
             </div>
           </div>
 
