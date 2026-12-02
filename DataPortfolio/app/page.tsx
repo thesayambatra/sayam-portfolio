@@ -1,0 +1,633 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import {
+  Github, Linkedin, Mail, Phone, ExternalLink, ChevronDown,
+  Database, BarChart2, Code2, FileSpreadsheet, Cloud, TrendingUp,
+  Briefcase, GraduationCap, Award, Terminal, Menu, X, ArrowUpRight,
+  Download,
+} from "lucide-react";
+
+// ── DATA ──────────────────────────────────────────────────────
+
+const SKILLS = [
+  { category: "Languages & Analysis", color: "#22d3ee", items: [
+    { name: "Python", level: 85 }, { name: "SQL", level: 90 },
+    { name: "Pandas / NumPy", level: 82 }, { name: "Matplotlib / Seaborn", level: 78 },
+  ]},
+  { category: "BI & Visualisation", color: "#34d399", items: [
+    { name: "Power BI", level: 85 }, { name: "Microsoft Excel (Adv.)", level: 90 },
+    { name: "DAX", level: 75 }, { name: "Power Query", level: 80 },
+  ]},
+  { category: "Databases", color: "#a78bfa", items: [
+    { name: "MySQL", level: 88 }, { name: "PostgreSQL", level: 80 },
+    { name: "Data Cleaning", level: 85 }, { name: "AWS RDS", level: 65 },
+  ]},
+  { category: "Business Analysis", color: "#fb923c", items: [
+    { name: "Requirements Gathering", level: 80 }, { name: "KPI Reporting", level: 85 },
+    { name: "Gap Analysis", level: 75 }, { name: "Stakeholder Mgmt", level: 78 },
+  ]},
+];
+
+const TOOLS = [
+  { name: "Python",        icon: Code2,          color: "#22d3ee" },
+  { name: "SQL",           icon: Database,       color: "#34d399" },
+  { name: "Power BI",      icon: BarChart2,      color: "#a78bfa" },
+  { name: "Excel",         icon: FileSpreadsheet,color: "#fb923c" },
+  { name: "Jupyter",       icon: Terminal,       color: "#f472b6" },
+  { name: "Git / GitHub",  icon: Code2,          color: "#22d3ee" },
+  { name: "AWS RDS",       icon: Cloud,          color: "#34d399" },
+  { name: "PostgreSQL",    icon: Database,       color: "#a78bfa" },
+];
+
+const EXPERIENCE = [
+  {
+    role: "Business Analyst Intern",
+    company: "Unacademy",
+    location: "Bengaluru",
+    period: "March 2026 – August 2026",
+    color: "#22d3ee",
+    points: [
+      "Developed Python scripts to automate YouTube data collection and streamline reporting workflows, reducing manual effort significantly.",
+      "Queried and analysed content performance, revenue, views, and engagement data using SQL and Python to generate actionable insights.",
+      "Built structured KPI reports and analytical workflows to evaluate content performance, identify growth opportunities, and support data-driven decision-making.",
+    ],
+  },
+  {
+    role: "Data Analyst Intern",
+    company: "JRD Nimbus Hyundai",
+    location: "On-site",
+    period: "May 2025 – July 2025",
+    color: "#34d399",
+    points: [
+      "Analysed 2025 Hyundai sales data to identify top-performing models, regional sales trends, and seasonal demand patterns.",
+      "Developed interactive Power BI dashboards to monitor sales KPIs, revenue contribution, and dealership performance.",
+      "Cleaned, transformed, and validated 1,000+ Excel records to improve data quality and reporting accuracy.",
+      "Wrote SQL queries to extract, aggregate, and analyse transactional data for management reporting and business insights.",
+    ],
+  },
+];
+
+const PROJECTS = [
+  {
+    title: "RR Auto Revamp",
+    subtitle: "Full-Stack Automotive Spare-Parts Platform",
+    link: "https://rrautorevamp.com",
+    color: "#22d3ee",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma ORM"],
+    description: "Full-stack automotive spare-parts platform with product catalogue and lead management features. Integrated frontend components with database operations for a maintainable production application.",
+    icon: Code2,
+  },
+  {
+    title: "Employee Trends Analysis",
+    subtitle: "Workforce Analytics with MySQL",
+    link: "",
+    color: "#34d399",
+    tags: ["MySQL", "SQL", "Data Analysis", "HR Analytics"],
+    description: "Analysed hiring, attrition, and department-wise employee distribution using MySQL to identify workforce trends. Wrote complex SQL queries to aggregate employee data and generate insights for workforce planning.",
+    icon: Database,
+  },
+  {
+    title: "Hyundai Sales Dashboard",
+    subtitle: "Power BI Sales Intelligence",
+    link: "",
+    color: "#a78bfa",
+    tags: ["Power BI", "DAX", "Excel", "KPI"],
+    description: "Interactive Power BI dashboard monitoring Hyundai dealership sales KPIs, revenue contribution, and regional performance. Built on 1,000+ cleaned and validated Excel records.",
+    icon: BarChart2,
+  },
+  {
+    title: "YouTube Analytics Pipeline",
+    subtitle: "Automated Content Intelligence",
+    link: "",
+    color: "#fb923c",
+    tags: ["Python", "SQL", "Pandas", "Automation"],
+    description: "Automated data collection pipeline for YouTube content performance metrics at Unacademy. Generated structured KPI reports to support data-driven content strategy decisions.",
+    icon: TrendingUp,
+  },
+];
+
+const CERTS = [
+  { title: "Full Stack Developer Certification", issuer: "Ducat India",           color: "#22d3ee" },
+  { title: "Exploring Internet of Things",       issuer: "Cisco Networking Academy", color: "#34d399" },
+  { title: "AI & Machine Learning",              issuer: "Intel Unnati · Christ University", color: "#a78bfa" },
+  { title: "AWS Academy Graduate",               issuer: "Amazon Web Services",    color: "#fb923c" },
+  { title: "Data Science Foundations L1",        issuer: "IBM · Google",           color: "#f472b6" },
+];
+
+const NAV = ["About", "Skills", "Experience", "Projects", "Certifications", "Contact"];
+
+// ── NAVBAR ────────────────────────────────────────────────────
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
+  };
+
+  return (
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      style={{ background: scrolled ? "rgba(5,8,16,0.95)" : "transparent", backdropFilter: scrolled ? "blur(16px)" : "none", borderBottom: scrolled ? "1px solid #1e2d3d" : "none" }}
+    >
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="font-mono text-sm font-semibold" style={{ color: "#22d3ee" }}>
+          <span style={{ color: "#64748b" }}>~/</span>sayam<span style={{ color: "#a78bfa" }}>.py</span>
+        </div>
+        <div className="hidden md:flex items-center gap-6">
+          {NAV.map((item) => (
+            <button key={item} onClick={() => scrollTo(item)}
+              className="text-sm font-medium transition-colors hover:text-cyan-400"
+              style={{ color: "rgba(241,245,249,0.6)", fontFamily: "JetBrains Mono, monospace" }}>
+              {item}
+            </button>
+          ))}
+          <a href="https://github.com/thesayambatra" target="_blank" rel="noopener noreferrer"
+            className="p-2 rounded-lg transition-all hover:scale-110" style={{ color: "rgba(241,245,249,0.6)" }}>
+            <Github size={18} />
+          </a>
+        </div>
+        <button className="md:hidden p-2" style={{ color: "rgba(241,245,249,0.6)" }} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+      {menuOpen && (
+        <div className="md:hidden border-t px-6 py-4 space-y-3" style={{ background: "rgba(5,8,16,0.98)", borderColor: "#1e2d3d" }}>
+          {NAV.map((item) => (
+            <button key={item} onClick={() => scrollTo(item)}
+              className="block w-full text-left text-sm font-medium py-2" style={{ color: "rgba(241,245,249,0.7)", fontFamily: "JetBrains Mono, monospace" }}>
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// ── HERO ──────────────────────────────────────────────────────
+function Hero() {
+  const [typed, setTyped] = useState("");
+  const roles = ["Data Analyst", "Business Intelligence Engineer", "SQL Developer", "Python Automation"];
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = roles[roleIdx];
+    const timeout = setTimeout(() => {
+      if (!deleting) {
+        setTyped(current.slice(0, charIdx + 1));
+        if (charIdx + 1 === current.length) { setTimeout(() => setDeleting(true), 1800); }
+        else setCharIdx((c) => c + 1);
+      } else {
+        setTyped(current.slice(0, charIdx - 1));
+        if (charIdx - 1 === 0) { setDeleting(false); setRoleIdx((i) => (i + 1) % roles.length); setCharIdx(0); }
+        else setCharIdx((c) => c - 1);
+      }
+    }, deleting ? 40 : 80);
+    return () => clearTimeout(timeout);
+  }, [charIdx, deleting, roleIdx]);
+
+  return (
+    <section id="about" className="relative min-h-screen flex items-center grid-bg pt-16">
+      {/* Glow blobs */}
+      <div className="absolute top-20 left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none" style={{ background: "rgba(34,211,238,0.06)" }} />
+      <div className="absolute bottom-20 right-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none" style={{ background: "rgba(167,139,250,0.06)" }} />
+
+      <div className="max-w-6xl mx-auto px-6 py-20 w-full">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            {/* Terminal badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md mb-6 font-mono text-xs"
+              style={{ background: "rgba(34,211,238,0.08)", border: "1px solid rgba(34,211,238,0.2)", color: "#22d3ee" }}>
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+              Available for opportunities
+            </div>
+
+            <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-2 leading-none">
+              Sayam<br />
+              <span style={{ color: "#22d3ee" }}>Batra</span>
+            </h1>
+
+            {/* Typewriter */}
+            <div className="text-xl font-mono mb-6 h-8" style={{ color: "#a78bfa" }}>
+              {typed}<span className="cursor-blink" style={{ color: "#22d3ee" }}>|</span>
+            </div>
+
+            <p className="text-base mb-8 leading-relaxed" style={{ color: "#64748b", maxWidth: 480 }}>
+              BCA student at Christ University, Delhi NCR with hands-on experience at Unacademy and JRD Nimbus Hyundai.
+              I turn messy data into clear decisions using Python, SQL, and Power BI.
+            </p>
+
+            {/* Contact pills */}
+            <div className="flex flex-wrap gap-3 mb-8">
+              {[
+                { icon: Mail,  label: "sayambatra20@gmail.com",         href: "mailto:sayambatra20@gmail.com" },
+                { icon: Phone, label: "+91 7840025266",                   href: "tel:+917840025266" },
+                { icon: Linkedin, label: "linkedin.com/in/sayam-batra", href: "https://linkedin.com/in/sayam-batra-98253a269" },
+                { icon: Github, label: "github.com/thesayambatra",      href: "https://github.com/thesayambatra" },
+              ].map((c) => (
+                <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all hover:scale-105"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid #1e2d3d", color: "#94a3b8" }}>
+                  <c.icon size={13} />
+                  <span className="hidden sm:inline">{c.label}</span>
+                </a>
+              ))}
+            </div>
+
+            <div className="flex gap-3 flex-wrap">
+              <button onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                className="px-6 py-3 rounded-lg font-semibold text-sm transition-all hover:scale-105"
+                style={{ background: "linear-gradient(135deg,#22d3ee,#a78bfa)", color: "#050810" }}>
+                View Projects
+              </button>
+              <a href="mailto:sayambatra20@gmail.com"
+                className="px-6 py-3 rounded-lg font-semibold text-sm transition-all hover:scale-105 flex items-center gap-2"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid #1e2d3d", color: "#f1f5f9" }}>
+                <Mail size={15} /> Get in Touch
+              </a>
+            </div>
+          </div>
+
+          {/* Right — stats card */}
+          <div className="hidden md:block">
+            <div className="rounded-2xl p-6 gradient-border">
+              <div className="font-mono text-xs mb-4" style={{ color: "#64748b" }}>
+                <span style={{ color: "#22d3ee" }}>import</span> sayam <span style={{ color: "#22d3ee" }}>from</span>{" "}
+                <span style={{ color: "#34d399" }}>'./analyst'</span>
+              </div>
+              <div className="space-y-3 font-mono text-sm">
+                {[
+                  { key: "name",       val: '"Sayam Batra"',           c: "#f1f5f9" },
+                  { key: "role",       val: '"Data Analyst"',           c: "#34d399" },
+                  { key: "location",   val: '"Delhi NCR, India"',       c: "#f1f5f9" },
+                  { key: "education",  val: '"BCA · Christ University"', c: "#a78bfa" },
+                  { key: "gpa",        val: "8.04",                     c: "#22d3ee" },
+                  { key: "tools",      val: '["Python","SQL","PowerBI"]',c: "#fb923c" },
+                  { key: "experience", val: '"2 Internships"',           c: "#34d399" },
+                  { key: "status",     val: '"Open to Work ✓"',          c: "#22d3ee" },
+                ].map((r) => (
+                  <div key={r.key} className="flex items-baseline gap-3">
+                    <span style={{ color: "#a78bfa" }}>{r.key}</span>
+                    <span style={{ color: "#64748b" }}>:</span>
+                    <span style={{ color: r.c }}>{r.val}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce" style={{ color: "#1e2d3d" }}>
+          <ChevronDown size={20} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── SKILLS ────────────────────────────────────────────────────
+function Skills() {
+  return (
+    <section id="skills" className="py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <div className="font-mono text-xs mb-2" style={{ color: "#22d3ee" }}>// skills.py</div>
+          <h2 className="text-4xl font-black tracking-tight">Technical Stack</h2>
+          <div className="w-16 h-1 mt-3 rounded" style={{ background: "linear-gradient(to right,#22d3ee,#a78bfa)" }} />
+        </div>
+
+        {/* Tool pills */}
+        <div className="flex flex-wrap gap-3 mb-12">
+          {TOOLS.map((t) => (
+            <div key={t.name}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:scale-105"
+              style={{ background: `${t.color}10`, border: `1px solid ${t.color}30`, color: t.color }}>
+              <t.icon size={15} />
+              {t.name}
+            </div>
+          ))}
+        </div>
+
+        {/* Skill bars */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {SKILLS.map((cat) => (
+            <div key={cat.category} className="rounded-xl p-6" style={{ background: "#0d1120", border: "1px solid #1e2d3d" }}>
+              <h3 className="font-semibold mb-5 text-sm" style={{ color: cat.color }}>{cat.category}</h3>
+              <div className="space-y-4">
+                {cat.items.map((skill) => (
+                  <div key={skill.name}>
+                    <div className="flex justify-between text-xs mb-1.5" style={{ color: "rgba(241,245,249,0.7)" }}>
+                      <span>{skill.name}</span>
+                      <span className="font-mono" style={{ color: cat.color }}>{skill.level}%</span>
+                    </div>
+                    <div className="rounded-full overflow-hidden h-1.5" style={{ background: "rgba(255,255,255,0.06)" }}>
+                      <div className="h-full rounded-full transition-all duration-1000"
+                        style={{ width: `${skill.level}%`, background: `linear-gradient(to right,${cat.color}99,${cat.color})` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── EXPERIENCE ────────────────────────────────────────────────
+function Experience() {
+  return (
+    <section id="experience" className="py-24" style={{ background: "#080c18" }}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <div className="font-mono text-xs mb-2" style={{ color: "#34d399" }}>// experience.sql</div>
+          <h2 className="text-4xl font-black tracking-tight">Work Experience</h2>
+          <div className="w-16 h-1 mt-3 rounded" style={{ background: "linear-gradient(to right,#34d399,#22d3ee)" }} />
+        </div>
+
+        <div className="space-y-6">
+          {EXPERIENCE.map((exp, i) => (
+            <div key={i} className="rounded-xl p-6 transition-all hover:scale-[1.01]"
+              style={{ background: "#0d1120", border: `1px solid ${exp.color}30` }}>
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-white">{exp.role}</h3>
+                  <div className="flex items-center gap-3 mt-1">
+                    <span className="font-semibold text-sm" style={{ color: exp.color }}>{exp.company}</span>
+                    <span className="text-xs" style={{ color: "#64748b" }}>· {exp.location}</span>
+                  </div>
+                </div>
+                <span className="font-mono text-xs px-3 py-1.5 rounded-md flex-shrink-0"
+                  style={{ background: `${exp.color}10`, color: exp.color, border: `1px solid ${exp.color}30` }}>
+                  {exp.period}
+                </span>
+              </div>
+              <ul className="space-y-2">
+                {exp.points.map((p, j) => (
+                  <li key={j} className="flex items-start gap-3 text-sm" style={{ color: "#94a3b8" }}>
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: exp.color }} />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* Education */}
+          <div className="rounded-xl p-6" style={{ background: "#0d1120", border: "1px solid rgba(167,139,250,0.3)" }}>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(167,139,250,0.1)" }}>
+                  <GraduationCap size={20} style={{ color: "#a78bfa" }} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white">Bachelor of Computer Applications (BCA)</h3>
+                  <div className="text-sm mt-0.5" style={{ color: "#a78bfa" }}>Christ University, Delhi NCR Campus</div>
+                  <div className="font-mono text-xs mt-1" style={{ color: "#64748b" }}>GPA: <span style={{ color: "#34d399" }}>8.04 / 10</span></div>
+                </div>
+              </div>
+              <span className="font-mono text-xs px-3 py-1.5 rounded-md flex-shrink-0"
+                style={{ background: "rgba(167,139,250,0.08)", color: "#a78bfa", border: "1px solid rgba(167,139,250,0.2)" }}>
+                July 2023 – July 2026
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── PROJECTS ─────────────────────────────────────────────────
+function Projects() {
+  return (
+    <section id="projects" className="py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <div className="font-mono text-xs mb-2" style={{ color: "#a78bfa" }}>// projects.ipynb</div>
+          <h2 className="text-4xl font-black tracking-tight">Projects</h2>
+          <div className="w-16 h-1 mt-3 rounded" style={{ background: "linear-gradient(to right,#a78bfa,#22d3ee)" }} />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
+          {PROJECTS.map((p, i) => (
+            <div key={i}
+              className="rounded-xl p-6 flex flex-col transition-all hover:scale-[1.02] group"
+              style={{ background: "#0d1120", border: `1px solid ${p.color}25` }}>
+              <div className="flex items-start justify-between mb-4">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${p.color}12` }}>
+                  <p.icon size={20} style={{ color: p.color }} />
+                </div>
+                {p.link && (
+                  <a href={p.link} target="_blank" rel="noopener noreferrer"
+                    className="p-2 rounded-lg transition-all hover:scale-110" style={{ color: "#64748b" }}>
+                    <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+
+              <h3 className="text-base font-bold text-white mb-0.5">{p.title}</h3>
+              <div className="text-xs mb-3 font-mono" style={{ color: p.color }}>{p.subtitle}</div>
+              <p className="text-sm flex-1 mb-4 leading-relaxed" style={{ color: "#64748b" }}>{p.description}</p>
+
+              <div className="flex flex-wrap gap-2">
+                {p.tags.map((tag) => (
+                  <span key={tag} className="text-xs px-2 py-0.5 rounded font-mono"
+                    style={{ background: `${p.color}10`, color: p.color, border: `1px solid ${p.color}25` }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center text-sm font-mono" style={{ color: "#64748b" }}>
+          More projects coming soon · <a href="https://github.com/thesayambatra" target="_blank" rel="noopener noreferrer" style={{ color: "#22d3ee" }}>github.com/thesayambatra</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── CERTIFICATIONS ────────────────────────────────────────────
+function Certifications() {
+  return (
+    <section id="certifications" className="py-24" style={{ background: "#080c18" }}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <div className="font-mono text-xs mb-2" style={{ color: "#fb923c" }}>// certs.json</div>
+          <h2 className="text-4xl font-black tracking-tight">Certifications</h2>
+          <div className="w-16 h-1 mt-3 rounded" style={{ background: "linear-gradient(to right,#fb923c,#f472b6)" }} />
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {CERTS.map((c, i) => (
+            <div key={i} className="rounded-xl p-5 flex items-start gap-4 transition-all hover:scale-[1.02]"
+              style={{ background: "#0d1120", border: `1px solid ${c.color}25` }}>
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                style={{ background: `${c.color}12` }}>
+                <Award size={18} style={{ color: c.color }} />
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-white leading-tight">{c.title}</div>
+                <div className="text-xs mt-1" style={{ color: c.color }}>{c.issuer}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── CONTACT ───────────────────────────────────────────────────
+function Contact() {
+  const [form, setForm]     = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    // Simulate — connect to Formspree or similar in production
+    setTimeout(() => setStatus("sent"), 1200);
+  };
+
+  return (
+    <section id="contact" className="py-24">
+      <div className="max-w-4xl mx-auto px-6">
+        <div className="mb-12 text-center">
+          <div className="font-mono text-xs mb-2" style={{ color: "#22d3ee" }}>// contact.py</div>
+          <h2 className="text-4xl font-black tracking-tight">Get In Touch</h2>
+          <p className="mt-3 text-base" style={{ color: "#64748b" }}>
+            Open to data analyst roles, internships and collaborations.
+          </p>
+          <div className="w-16 h-1 mt-4 rounded mx-auto" style={{ background: "linear-gradient(to right,#22d3ee,#a78bfa)" }} />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10">
+          {/* Info */}
+          <div className="space-y-5">
+            {[
+              { icon: Mail,     label: "Email",   val: "sayambatra20@gmail.com",         href: "mailto:sayambatra20@gmail.com" },
+              { icon: Phone,    label: "Phone",   val: "+91 7840025266",                  href: "tel:+917840025266" },
+              { icon: Linkedin, label: "LinkedIn",val: "linkedin.com/in/sayam-batra",    href: "https://linkedin.com/in/sayam-batra-98253a269" },
+              { icon: Github,   label: "GitHub",  val: "github.com/thesayambatra",       href: "https://github.com/thesayambatra" },
+            ].map((item) => (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl transition-all hover:scale-[1.02] group"
+                style={{ background: "#0d1120", border: "1px solid #1e2d3d" }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(34,211,238,0.08)" }}>
+                  <item.icon size={18} style={{ color: "#22d3ee" }} />
+                </div>
+                <div>
+                  <div className="text-xs" style={{ color: "#64748b" }}>{item.label}</div>
+                  <div className="text-sm font-medium text-white">{item.val}</div>
+                </div>
+                <ExternalLink size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#22d3ee" }} />
+              </a>
+            ))}
+          </div>
+
+          {/* Form */}
+          {status === "sent" ? (
+            <div className="rounded-xl p-8 flex flex-col items-center justify-center text-center"
+              style={{ background: "#0d1120", border: "1px solid rgba(52,211,153,0.3)" }}>
+              <div className="text-4xl mb-3">✅</div>
+              <div className="text-lg font-bold text-white mb-1">Message Sent!</div>
+              <div className="text-sm" style={{ color: "#64748b" }}>I'll get back to you soon.</div>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="space-y-4">
+              {[
+                { id: "name",    type: "text",  placeholder: "Your Name" },
+                { id: "email",   type: "email", placeholder: "your@email.com" },
+              ].map((f) => (
+                <input key={f.id} type={f.type} required placeholder={f.placeholder}
+                  value={(form as any)[f.id]}
+                  onChange={(e) => setForm({ ...form, [f.id]: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-all"
+                  style={{ background: "#0d1120", border: "1px solid #1e2d3d", color: "#f1f5f9" }}
+                  onFocus={(e) => e.target.style.borderColor = "#22d3ee"}
+                  onBlur={(e) => e.target.style.borderColor = "#1e2d3d"}
+                />
+              ))}
+              <textarea required rows={4} placeholder="Your message..."
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="w-full px-4 py-3 rounded-lg text-sm outline-none resize-none transition-all"
+                style={{ background: "#0d1120", border: "1px solid #1e2d3d", color: "#f1f5f9" }}
+                onFocus={(e) => e.target.style.borderColor = "#22d3ee"}
+                onBlur={(e) => e.target.style.borderColor = "#1e2d3d"}
+              />
+              <button type="submit" disabled={status === "sending"}
+                className="w-full py-3 rounded-lg font-semibold text-sm transition-all hover:scale-[1.02] disabled:opacity-60"
+                style={{ background: "linear-gradient(135deg,#22d3ee,#a78bfa)", color: "#050810" }}>
+                {status === "sending" ? "Sending..." : "Send Message →"}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── FOOTER ────────────────────────────────────────────────────
+function Footer() {
+  return (
+    <footer className="py-10 border-t" style={{ borderColor: "#1e2d3d" }}>
+      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="font-mono text-sm" style={{ color: "#64748b" }}>
+          <span style={{ color: "#22d3ee" }}>sayam</span>.<span style={{ color: "#a78bfa" }}>batra</span>
+          <span style={{ color: "#1e2d3d" }}> // </span>
+          <span>data analyst · delhi ncr</span>
+        </div>
+        <div className="flex items-center gap-4">
+          {[
+            { icon: Github,   href: "https://github.com/thesayambatra" },
+            { icon: Linkedin, href: "https://linkedin.com/in/sayam-batra-98253a269" },
+            { icon: Mail,     href: "mailto:sayambatra20@gmail.com" },
+          ].map((s, i) => (
+            <a key={i} href={s.href} target="_blank" rel="noopener noreferrer"
+              className="p-2 rounded-lg transition-all hover:scale-110" style={{ color: "#64748b" }}>
+              <s.icon size={18} />
+            </a>
+          ))}
+        </div>
+        <div className="font-mono text-xs" style={{ color: "#1e2d3d" }}>
+          © 2025 Sayam Batra
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ── ROOT PAGE ────────────────────────────────────────────────
+export default function Page() {
+  return (
+    <>
+      <Navbar />
+      <Hero />
+      <Skills />
+      <Experience />
+      <Projects />
+      <Certifications />
+      <Contact />
+      <Footer />
+    </>
+  );
+}
