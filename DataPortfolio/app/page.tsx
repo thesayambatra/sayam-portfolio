@@ -4,7 +4,7 @@ import {
   Github, Linkedin, Mail, Phone, ExternalLink, ChevronDown,
   Database, BarChart2, Code2, FileSpreadsheet, Cloud, TrendingUp,
   Briefcase, GraduationCap, Award, Terminal, Menu, X, ArrowUpRight,
-  Download,
+  Download, MessageCircle,
 } from "lucide-react";
 
 // ── DATA ──────────────────────────────────────────────────────
@@ -248,10 +248,11 @@ function Hero() {
             {/* Contact pills */}
             <div className="flex flex-wrap gap-3 mb-8">
               {[
-                { icon: Mail,  label: "sayambatra20@gmail.com",         href: "mailto:sayambatra20@gmail.com" },
-                { icon: Phone, label: "+91 7840025266",                   href: "tel:+917840025266" },
-                { icon: Linkedin, label: "linkedin.com/in/sayam-batra", href: "https://linkedin.com/in/sayam-batra-98253a269" },
-                { icon: Github, label: "github.com/thesayambatra",      href: "https://github.com/thesayambatra" },
+                { icon: Mail,           label: "sayambatra20@gmail.com",         href: "mailto:sayambatra20@gmail.com" },
+                { icon: Phone,          label: "+91 7840025266",                   href: "tel:+917840025266" },
+                { icon: MessageCircle,  label: "WhatsApp",                         href: "https://wa.me/7840025266" },
+                { icon: Linkedin,       label: "linkedin.com/in/sayam-batra",    href: "https://linkedin.com/in/sayam-batra-98253a269" },
+                { icon: Github,         label: "github.com/thesayambatra",       href: "https://github.com/thesayambatra" },
               ].map((c) => (
                 <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all hover:scale-105"
@@ -545,10 +546,11 @@ function Contact() {
           {/* Info */}
           <div className="space-y-5">
             {[
-              { icon: Mail,     label: "Email",   val: "sayambatra20@gmail.com",         href: "mailto:sayambatra20@gmail.com" },
-              { icon: Phone,    label: "Phone",   val: "+91 7840025266",                  href: "tel:+917840025266" },
-              { icon: Linkedin, label: "LinkedIn",val: "linkedin.com/in/sayam-batra",    href: "https://linkedin.com/in/sayam-batra-98253a269" },
-              { icon: Github,   label: "GitHub",  val: "github.com/thesayambatra",       href: "https://github.com/thesayambatra" },
+              { icon: Mail,          label: "Email",     val: "sayambatra20@gmail.com",      href: "mailto:sayambatra20@gmail.com" },
+              { icon: Phone,         label: "Phone",     val: "+91 7840025266",               href: "tel:+917840025266" },
+              { icon: MessageCircle, label: "WhatsApp",  val: "wa.me/7840025266",             href: "https://wa.me/7840025266" },
+              { icon: Linkedin,      label: "LinkedIn",  val: "linkedin.com/in/sayam-batra", href: "https://linkedin.com/in/sayam-batra-98253a269" },
+              { icon: Github,        label: "GitHub",    val: "github.com/thesayambatra",    href: "https://github.com/thesayambatra" },
             ].map((item) => (
               <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 rounded-xl transition-all hover:scale-[1.02] group"
@@ -621,9 +623,10 @@ function Footer() {
         </div>
         <div className="flex items-center gap-4">
           {[
-            { icon: Github,   href: "https://github.com/thesayambatra" },
-            { icon: Linkedin, href: "https://linkedin.com/in/sayam-batra-98253a269" },
-            { icon: Mail,     href: "mailto:sayambatra20@gmail.com" },
+            { icon: Github,        href: "https://github.com/thesayambatra" },
+            { icon: Linkedin,      href: "https://linkedin.com/in/sayam-batra-98253a269" },
+            { icon: MessageCircle, href: "https://wa.me/7840025266" },
+            { icon: Mail,          href: "mailto:sayambatra20@gmail.com" },
           ].map((s, i) => (
             <a key={i} href={s.href} target="_blank" rel="noopener noreferrer"
               className="p-2 rounded-lg transition-all hover:scale-110" style={{ color: "#64748b" }}>
