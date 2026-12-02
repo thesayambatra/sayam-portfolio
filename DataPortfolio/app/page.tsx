@@ -69,39 +69,57 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    title: "RR Auto Revamp",
-    subtitle: "Full-Stack Automotive Spare-Parts Platform",
-    link: "https://rrautorevamp.com",
-    color: "#22d3ee",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma ORM"],
-    description: "Full-stack automotive spare-parts platform with product catalogue and lead management features. Integrated frontend components with database operations for a maintainable production application.",
-    icon: Code2,
-  },
-  {
     title: "Employee Trends Analysis",
-    subtitle: "Workforce Analytics with MySQL",
-    link: "",
-    color: "#34d399",
-    tags: ["MySQL", "SQL", "Data Analysis", "HR Analytics"],
-    description: "Analysed hiring, attrition, and department-wise employee distribution using MySQL to identify workforce trends. Wrote complex SQL queries to aggregate employee data and generate insights for workforce planning.",
+    subtitle: "HR Analytics with MySQL & Python",
+    link: "https://github.com/thesayambatra/Employee-Trends-Analysis-SQL",
+    color: "#22d3ee",
+    tags: ["Python", "MySQL", "Pandas", "SQL", "ETL"],
+    description: "Analysed 1,470 employee records using MySQL and Python to uncover attrition patterns, job satisfaction trends, and workforce distribution. Built an ETL pipeline to load CSV data into MySQL, then wrote complex SQL queries to identify high-risk demographics. Key finding: employees under 35 account for 21–38% turnover.",
     icon: Database,
   },
   {
-    title: "Hyundai Sales Dashboard",
-    subtitle: "Power BI Sales Intelligence",
-    link: "",
+    title: "Business Performance Analysis",
+    subtitle: "Executive Power BI Dashboard",
+    link: "https://github.com/thesayambatra/Business-Performance-Analysis",
     color: "#a78bfa",
-    tags: ["Power BI", "DAX", "Excel", "KPI"],
-    description: "Interactive Power BI dashboard monitoring Hyundai dealership sales KPIs, revenue contribution, and regional performance. Built on 1,000+ cleaned and validated Excel records.",
+    tags: ["Power BI", "DAX", "SQL", "Power Query", "Excel"],
+    description: "Executive-level Power BI dashboard on a 200,000-row dataset monitoring revenue, client satisfaction, and project performance across regions and departments. Identified that 33% of projects were at-risk and North America led in both revenue and satisfaction scores.",
     icon: BarChart2,
   },
   {
-    title: "YouTube Analytics Pipeline",
-    subtitle: "Automated Content Intelligence",
-    link: "",
+    title: "Customer Churn Classification",
+    subtitle: "End-to-End ML + Power BI",
+    link: "https://github.com/thesayambatra/Customer-Churn-Classification",
+    color: "#34d399",
+    tags: ["Python", "scikit-learn", "Pandas", "Seaborn", "Power BI"],
+    description: "End-to-end churn prediction for a telecom company. Performed EDA identifying contract type and tenure as strongest churn drivers, trained multiple classification models with scikit-learn, and complemented the ML model with a Power BI dashboard for stakeholders to monitor at-risk customers in real time.",
+    icon: TrendingUp,
+  },
+  {
+    title: "Customer Churn Analysis",
+    subtitle: "Predictive Power BI Dashboard",
+    link: "https://github.com/thesayambatra/Customer-Churn-PowerBI",
     color: "#fb923c",
-    tags: ["Python", "SQL", "Pandas", "Automation"],
-    description: "Automated data collection pipeline for YouTube content performance metrics at Unacademy. Generated structured KPI reports to support data-driven content strategy decisions.",
+    tags: ["Power BI", "Excel", "DAX", "Customer Analytics"],
+    description: "Predictive customer analytics dashboard in Power BI that segments customers by churn risk and enables proactive retention strategies. Includes a customer risk analysis view and stakeholder communication report summarising key findings and recommended next steps.",
+    icon: BarChart2,
+  },
+  {
+    title: "House Price Prediction",
+    subtitle: "ML Regression — 87.16% R²",
+    link: "https://github.com/thesayambatra/House-Price-Prediction",
+    color: "#f472b6",
+    tags: ["Python", "scikit-learn", "XGBoost", "Pandas", "Seaborn"],
+    description: "Machine learning regression model predicting house prices using the Kaggle dataset. Evaluated 9 models through cross-validation and selected GradientBoostingRegressor as best performer, achieving 87.16% R². Includes full EDA, feature engineering, one-hot encoding, and standardisation pipeline.",
+    icon: Code2,
+  },
+  {
+    title: "Pizza Sales Analysis",
+    subtitle: "Interactive Power BI Sales Dashboard",
+    link: "https://github.com/thesayambatra/Pizza-Sales-Analysis",
+    color: "#facc15",
+    tags: ["Power BI", "Excel", "CSV", "Sales Analytics"],
+    description: "Interactive Power BI dashboard analysing pizza sales to identify revenue trends, top-selling products, and peak order periods. Found Classic pizzas and Large size drive the most revenue, with Friday and Saturday evenings being the busiest. Designed with a custom PowerPoint background for a polished presentation.",
     icon: TrendingUp,
   },
 ];
@@ -456,7 +474,7 @@ function Projects() {
         </div>
 
         <div className="mt-8 text-center text-sm font-mono" style={{ color: "#64748b" }}>
-          More projects coming soon · <a href="https://github.com/thesayambatra" target="_blank" rel="noopener noreferrer" style={{ color: "#22d3ee" }}>github.com/thesayambatra</a>
+          <a href="https://github.com/thesayambatra" target="_blank" rel="noopener noreferrer" style={{ color: "#22d3ee" }}>github.com/thesayambatra →</a>
         </div>
       </div>
     </section>
