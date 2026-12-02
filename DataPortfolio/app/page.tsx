@@ -295,7 +295,7 @@ function Hero() {
                   { key: "role",       val: '"Data Analyst"',           c: "#34d399" },
                   { key: "location",   val: '"Delhi NCR, India"',       c: "#f1f5f9" },
                   { key: "education",  val: '"BCA · Christ University"', c: "#a78bfa" },
-                  { key: "gpa",        val: "8.04",                     c: "#22d3ee" },
+                  { key: "gpa",        val: "8.09",                     c: "#22d3ee" },
                   { key: "tools",      val: '["Python","SQL","PowerBI"]',c: "#fb923c" },
                   { key: "experience", val: '"2 Internships"',           c: "#34d399" },
                   { key: "status",     val: '"Open to Work ✓"',          c: "#22d3ee" },
@@ -419,7 +419,7 @@ function Experience() {
                 <div>
                   <h3 className="text-lg font-bold text-white">Bachelor of Computer Applications (BCA)</h3>
                   <div className="text-sm mt-0.5" style={{ color: "#a78bfa" }}>Christ University, Delhi NCR Campus</div>
-                  <div className="font-mono text-xs mt-1" style={{ color: "#64748b" }}>GPA: <span style={{ color: "#34d399" }}>8.04 / 10</span></div>
+                  <div className="font-mono text-xs mt-1" style={{ color: "#64748b" }}>GPA: <span style={{ color: "#34d399" }}>8.09 / 10</span></div>
                 </div>
               </div>
               <span className="font-mono text-xs px-3 py-1.5 rounded-md flex-shrink-0"
