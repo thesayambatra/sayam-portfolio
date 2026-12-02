@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/portfolio",
+      "destination": "https://sayam-portfolio-7kot.vercel.app/"
+    },
+    {
+      "source": "/portfolio/:path*",
+      "destination": "https://sayam-portfolio-7kot.vercel.app/:path*"
+    }
+  ]
+}
