@@ -16,23 +16,17 @@
   transition: transform 0.2s, border-color 0.2s;
   cursor: default;
 }
-.tool-card:hover { transform: translateY(-4px); }
+.tool-card:hover { transform: translateY(-4px); border-color: var(--text); }
 
-.tool-icon { font-size: 1.8rem; line-height: 1; }
-.tool-name { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-align: center; }
-
-.tool-purple:hover { border-color: var(--primary); }
-.tool-red:hover    { border-color: var(--red); }
-.tool-green:hover  { border-color: var(--green); }
-.tool-orange:hover { border-color: var(--orange); }
-.tool-blue:hover   { border-color: #60a5fa; }
-.tool-pink:hover   { border-color: #e1306c; }
-.tool-dark:hover   { border-color: #6e7681; }
+.tool-logo { width: 44px; height: 44px; object-fit: contain; display: block; }
+.tool-logo-wide { width: 72px; }
+.tool-name { font-size: 0.78rem; font-weight: 600; color: var(--text); text-align: center; }
 
 @media (max-width: 640px) {
   .tools-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tool-card { padding: 16px 8px; border-radius: 6px; }
-  .tool-icon { font-size: 1.5rem; }
+  .tool-logo { width: 36px; height: 36px; }
+  .tool-logo-wide { width: 60px; }
   .tool-name { font-size: 0.7rem; }
 }
 
