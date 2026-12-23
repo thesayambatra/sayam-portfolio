@@ -8,7 +8,7 @@
 .bento-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 6px;
   padding: 24px;
   transition: border-color 0.2s, transform 0.2s;
 }
@@ -68,7 +68,7 @@
 
 /* ── Mobile ── */
 @media (max-width: 480px) {
-  .bento-card { padding: 18px; border-radius: 16px; }
+  .bento-card { padding: 18px; border-radius: 6px; }
   .edu-degree { font-size: 1.3rem; }
   .bento-big-num { font-size: 2.2rem; }
 }

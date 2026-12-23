@@ -16,7 +16,7 @@
   text-decoration: none;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 18px 24px;
   flex: 1;
   min-width: 220px;
@@ -31,7 +31,7 @@
 .edu-section {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 20px 24px;
 }
 .edu-title  { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }

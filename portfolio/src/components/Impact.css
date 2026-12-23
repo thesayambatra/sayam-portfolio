@@ -1,7 +1,7 @@
 .impact-sub {
   color: var(--muted);
   font-size: 0.95rem;
-  margin-top: -28px;
+  margin-top: 0;
   margin-bottom: 48px;
 }
 
@@ -12,7 +12,7 @@
 }
 
 .impact-card {
-  border-radius: 20px;
+  border-radius: 6px;
   padding: 32px 24px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -27,7 +27,7 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  border-radius: 20px 20px 0 0;
+  border-radius: 6px 6px 0 0;
 }
 .impact-red::before    { background: var(--red); }
 .impact-purple::before { background: var(--primary); }
@@ -70,6 +70,6 @@
 
 @media (max-width: 480px) {
   .impact-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .impact-card { padding: 20px 16px; border-radius: 16px; }
+  .impact-card { padding: 20px 16px; border-radius: 6px; }
   .impact-num  { font-size: 2.2rem; }
 }

@@ -10,7 +10,7 @@
   align-items: center;
   gap: 10px;
   padding: 20px 12px;
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--card);
   transition: transform 0.2s, border-color 0.2s;
@@ -31,7 +31,7 @@
 
 @media (max-width: 640px) {
   .tools-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tool-card { padding: 16px 8px; border-radius: 14px; }
+  .tool-card { padding: 16px 8px; border-radius: 6px; }
   .tool-icon { font-size: 1.5rem; }
   .tool-name { font-size: 0.7rem; }
 }

@@ -2,6 +2,8 @@ import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
+import Work from './components/Work'
+import Growth from './components/Growth'
 import About from './components/About'
 import Impact from './components/Impact'
 import Experience from './components/Experience'
@@ -9,7 +11,6 @@ import Services from './components/Services'
 import Skills from './components/Skills'
 import Tools from './components/Tools'
 import Quote from './components/Quote'
-import EditingPortfolio from './components/EditingPortfolio'
 import Channels from './components/Channels'
 import Certifications from './components/Certifications'
 import CtaBanner from './components/CtaBanner'
@@ -24,6 +25,8 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
+        <Work />
+        <Growth />
         <About />
         <Impact />
         <Experience />
@@ -31,7 +34,6 @@ export default function App() {
         <Skills />
         <Tools />
         <Quote />
-        <EditingPortfolio />
         <Channels />
         <Certifications />
         <CtaBanner />

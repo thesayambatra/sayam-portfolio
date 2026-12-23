@@ -21,7 +21,7 @@
   background: rgba(255,255,255,0.05);
   border: 1px solid var(--border);
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 6px;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -39,7 +39,7 @@
   padding: 16px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 6px;
   text-decoration: none;
   transition: border-color 0.2s, transform 0.15s;
 }
@@ -70,12 +70,12 @@
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 20px;
+  border-radius: 6px;
 }
 
 .tag-unacademy {
   background: rgba(232,8,62,0.15);
-  color: #ff6b8a;
+  color: #b02a37;
   border: 1px solid rgba(232,8,62,0.3);
 }
 .tag-freelance {

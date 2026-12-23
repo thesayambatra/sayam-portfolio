@@ -10,7 +10,7 @@
   gap: 14px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 20px;
   transition: border-color 0.2s, transform 0.2s;
 }
@@ -22,5 +22,5 @@
 
 @media (max-width: 640px) {
   .cert-grid { grid-template-columns: 1fr; }
-  .cert-card { padding: 16px; border-radius: 14px; }
+  .cert-card { padding: 16px; border-radius: 6px; }
 }

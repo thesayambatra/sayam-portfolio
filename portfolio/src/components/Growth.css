@@ -1,0 +1,121 @@
+.growth { background: var(--bg2); }
+
+.growth-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-bottom: 48px;
+}
+.growth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.growth-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+.growth-title {
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5.4vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.growth-title span { color: var(--muted); }
+.growth-lede { max-width: 380px; color: var(--muted); font-size: 0.98rem; }
+
+/* ---------- steps: one row on desktop, swipeable on small screens ---------- */
+.growth-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.growth-step {
+  padding: 22px 20px 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: background 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+}
+.growth-step:hover { background: var(--text); border-color: var(--text); color: #f4efe6; transform: translateY(-3px); }
+
+.growth-num {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--muted);
+  margin-bottom: 26px;
+  transition: color 0.25s;
+}
+.growth-step:hover .growth-num { color: var(--accent); }
+.growth-step h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
+.growth-tag { margin: 2px 0 16px; font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+.growth-step ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.growth-step li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.growth-step:hover li { color: rgba(244, 239, 230, 0.78); }
+.growth-step li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 1px; background: currentColor; }
+
+/* ---------- scorecard + proof ---------- */
+.growth-lower {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  margin-top: 56px;
+  align-items: start;
+}
+.growth-score h3 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.03em; }
+.growth-score > p { color: var(--muted); font-size: 0.92rem; margin: 6px 0 20px; }
+.growth-score ul { list-style: none; border-top: 1px solid var(--text); }
+.growth-score li {
+  display: grid;
+  grid-template-columns: 34px 130px 1fr;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.growth-score li span { font-size: 0.74rem; color: var(--muted); }
+.growth-score li b { font-size: 1.02rem; font-weight: 600; letter-spacing: -0.01em; }
+.growth-score li em { font-style: normal; font-size: 0.9rem; color: var(--muted); }
+
+.growth-proof { display: flex; flex-direction: column; }
+.growth-proof > div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.growth-proof > div:first-child { border-top: 1px solid var(--text); }
+.growth-proof dd { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.growth-proof dt { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+.growth-proof .btn-primary { align-self: flex-start; margin-top: 24px; }
+
+@media (max-width: 1000px) {
+  .growth-steps {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+  .growth-steps::-webkit-scrollbar { display: none; }
+  .growth-step { flex: 0 0 min(76vw, 280px); scroll-snap-align: start; }
+  .growth-lower { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 640px) {
+  .growth-steps { margin-inline: -16px; padding-inline: 16px; }
+  .growth-score li { grid-template-columns: 28px 1fr; }
+  .growth-score li em { grid-column: 2; }
+}
+@media (hover: none) { .growth-step:hover { transform: none; } }
