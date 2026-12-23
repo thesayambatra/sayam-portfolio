@@ -155,7 +155,7 @@
 /* ---------- phone: photo on top, fading into the text ---------- */
 @media (max-width: 760px) {
   .hero-top { min-height: 0; display: block; }
-  .hero-top .hero-grid { display: flex; flex-direction: column-reverse; gap: 0; padding-top: 96px; }
+  .hero-top .hero-grid { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; padding-top: 96px; }
 
   .hero-photo-wrap { justify-content: center; }
   .hero-photo {
