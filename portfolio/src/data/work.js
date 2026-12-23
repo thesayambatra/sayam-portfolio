@@ -58,6 +58,9 @@ export const CATEGORIES = [
     ratio: 'portrait',
     desc: '9:16 hooks, reels and shorts, paced for the scroll.',
     items: [
+      { id: '1JcH5T1mpuXH3ifUXoVWq_VKqa9yezTEL', title: 'Anushree Foods', desc: 'Brand reel' },
+      { id: '1ga5ufEEv2IWTOYB9L_erQ9csUB8hIrES', title: 'Context Engineering', desc: 'Tech explainer reel' },
+      { id: '1QXO35bfD9AszTsNJxH41dsOhxWCyy3u1', title: 'Sushma', desc: 'Creator reel' },
       { id: '11TgidDl2NBvyGho4QccCdDbeRPsyqpH-', title: 'Borderplus' },
       { id: '1-WX1CUQBXk1k3pWaRtkaLgtOIaPAeC7V', title: 'Short Edit 02' },
       { id: '1TGGLvoHZyK_UC71ryu74axT_CdxICeqg', title: 'Short Edit 03' },
