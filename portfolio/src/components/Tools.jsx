@@ -4,7 +4,11 @@ import './Tools.css'
 const tools = [
   { name: 'Premiere Pro', logo: '/logos/premiere.png' },
   { name: 'After Effects', logo: '/logos/aftereffects.png' },
+  { name: 'Adobe Creative Suite', logo: '/logos/creativecloud.svg' },
   { name: 'YouTube Studio', logo: '/logos/youtube.svg' },
+  { name: 'Google Analytics', logo: '/logos/googleanalytics.svg' },
+  { name: 'Google Ads', logo: '/logos/googleads.svg' },
+  { name: 'Meta Ads Manager', logo: '/logos/meta.svg' },
   { name: 'ChatGPT', logo: '/logos/chatgpt.svg' },
   { name: 'Gemini', logo: '/logos/gemini.svg' },
   { name: 'GitHub Copilot', logo: '/logos/copilot.svg' },
