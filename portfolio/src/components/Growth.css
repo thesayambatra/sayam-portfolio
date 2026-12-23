@@ -108,13 +108,16 @@
     scrollbar-width: none;
     margin-inline: -24px;
     padding-inline: 24px;
+    scroll-padding-inline: 24px;
   }
   .growth-steps::-webkit-scrollbar { display: none; }
   .growth-step { flex: 0 0 min(76vw, 280px); scroll-snap-align: start; }
   .growth-lower { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 640px) {
-  .growth-steps { margin-inline: -16px; padding-inline: 16px; }
+  .growth-steps { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .growth-step { flex-basis: 78vw; padding: 20px 18px 22px; }
+  .growth-num { font-size: 2.2rem; margin-bottom: 18px; }
   .growth-score li { grid-template-columns: 28px 1fr; }
   .growth-score li em { grid-column: 2; }
 }

@@ -47,12 +47,13 @@
 .tag-group  { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* stat cards */
-.bento-stat-red   { background: rgba(232,8,62,0.1);   border-color: rgba(232,8,62,0.3); }
-.bento-stat-green { background: rgba(2,134,74,0.1);   border-color: rgba(2,134,74,0.3); }
+.bento-stat-red   { background: var(--text); border-color: var(--text); }
+.bento-stat-green { background: var(--card); }
 
-.bento-big-num    { font-size: 3rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
-.bento-stat-red   .bento-big-num { color: var(--red); }
-.bento-stat-green .bento-big-num { color: var(--green); }
+.bento-big-num    { font-size: 3rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.bento-stat-red   .bento-big-num { color: #f4efe6; }
+.bento-stat-red   .bento-stat-desc { color: rgba(244, 239, 230, 0.7); }
+.bento-stat-green .bento-big-num { color: var(--text); }
 .bento-stat-desc  { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
 
 @media (max-width: 900px) {
@@ -62,8 +63,11 @@
 }
 
 @media (max-width: 560px) {
-  .bento { grid-template-columns: 1fr; }
-  .bento-bio, .bento-edu, .bento-hobbies, .bento-langs, .bento-stat { grid-column: span 1; }
+  .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bento-bio, .bento-edu, .bento-hobbies { grid-column: span 2; }
+  .bento-langs { grid-column: span 2; }
+  .bento-stat { grid-column: span 1; }
+  .lang-list { flex-direction: row; flex-wrap: wrap; gap: 10px 18px; }
 }
 
 /* ── Mobile ── */

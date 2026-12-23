@@ -13,10 +13,10 @@
 
 .skill-block:nth-child(1) { grid-column: span 2; }
 
-.skill-purple { background: rgba(200,83,31,0.12);  border: 1px solid rgba(200,83,31,0.35); }
-.skill-red    { background: rgba(232,8,62,0.12);   border: 1px solid rgba(232,8,62,0.35); }
-.skill-green  { background: rgba(2,134,74,0.12);   border: 1px solid rgba(2,134,74,0.35); }
-.skill-orange { background: rgba(251,141,26,0.12); border: 1px solid rgba(251,141,26,0.35); }
+.skill-purple, .skill-red, .skill-green, .skill-orange { background: var(--card); border: 1px solid var(--border); }
+.skill-block:nth-child(1) { background: var(--text); border-color: var(--text); }
+.skill-block:nth-child(1) .skill-block-title { color: rgba(244, 239, 230, 0.7) !important; }
+.skill-block:nth-child(1) .skill-pill { color: #f4efe6; border-color: rgba(244, 239, 230, 0.25); }
 
 .skill-block-title {
   font-size: 0.75rem;
@@ -25,10 +25,7 @@
   letter-spacing: 0.1em;
   margin-bottom: 16px;
 }
-.skill-purple .skill-block-title { color: #a8431a; }
-.skill-red    .skill-block-title { color: #b02a37; }
-.skill-green  .skill-block-title { color: #2f6b45; }
-.skill-orange .skill-block-title { color: var(--orange); }
+.skill-block-title { color: var(--accent); }
 
 .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -38,8 +35,8 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text);
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 768px) {

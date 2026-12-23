@@ -132,6 +132,7 @@
 .hero-stat {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 4px;
   padding: 22px 20px 6px;
   border-left: 1px solid var(--border);
@@ -154,18 +155,18 @@
 /* ---------- phone: photo on top, fading into the text ---------- */
 @media (max-width: 760px) {
   .hero-top { min-height: 0; display: block; }
-  .hero-grid { display: flex; flex-direction: column-reverse; gap: 0; padding-top: 72px; }
+  .hero-top .hero-grid { display: flex; flex-direction: column-reverse; gap: 0; padding-top: 96px; }
 
   .hero-photo-wrap { justify-content: center; }
   .hero-photo {
-    height: 340px;
+    height: 300px;
     margin: 0;
     -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
   }
 
-  .hero-text { margin-top: -56px; padding-bottom: 36px; }
-  .hero-label { font-size: 0.66rem; }
+  .hero-text { margin-top: -20px; padding-bottom: 36px; }
+  .hero-label { font-size: 0.64rem; letter-spacing: 0.08em; }
   .hero-title { font-size: clamp(2.8rem, 13.5vw, 4rem); }
   .hero-actions .btn-primary,
   .hero-actions .btn-secondary { flex: 1 1 100%; justify-content: space-between; }
