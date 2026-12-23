@@ -23,27 +23,14 @@ export const FOLDERS = {
 
 export const CATEGORIES = [
   {
-    key: 'educational',
-    label: 'Educational',
+    key: 'longform',
+    label: 'Long Form',
     code: 'V1',
-    ratio: 'portrait',
-    desc: 'Lecture and explainer edits built for retention. Cut for Unacademy.',
-    items: [
-      { id: '1X-LreFiTHDMxxNaoBsdAyHsesiotETfs', title: 'Unacademy Edit 01' },
-      { id: '1r6TTHx6_2wPlA6Ghu4s0MPqEUDGpKZvo', title: 'Unacademy Edit 02' },
-      { id: '1rpiw3TAeGu9PzwTE-F5FZhatfjt56yoW', title: 'Unacademy Edit 03' },
-      { id: '1vAhVdQX8hYU1w87_BhOHnTON7vw_5xk4', title: 'Unacademy Edit 04' },
-      { id: '1ac72ni_XTuXv_YnlXBG-jcPq_qQWblGR', title: 'Unacademy Edit 05' },
-      { id: '19YwVlfvu3wU838yr4hZ164sS7Zl7qN51', title: 'Unacademy Edit 06' },
-    ],
-  },
-  {
-    key: 'promotional',
-    label: 'Promotional',
-    code: 'V2',
     ratio: 'landscape',
-    desc: 'Event and brand promos. Directed, shot support and edited.',
+    desc: '16:9 YouTube edits and promos with story, pacing and sound design.',
     items: [
+      { id: '1HdjIODCI-17kzh2t8mFyCDo04RR-sueX', title: 'Long Form Edit 01' },
+      { id: '1EiJlhuTkkKuqOWXBtIXJgt98QUjBkvDH', title: 'Long Form Edit 02' },
       {
         id: '1n-ZDq9dm1a0AIHSY2fi4fYdMAoJY1z7x',
         title: 'School Annual Function Promo',
@@ -53,10 +40,10 @@ export const CATEGORIES = [
   },
   {
     key: 'shorts',
-    label: 'Reels & Shorts',
-    code: 'V3',
+    label: 'Short Form',
+    code: 'V2',
     ratio: 'portrait',
-    desc: '9:16 hooks, reels and shorts, paced for the scroll.',
+    desc: '9:16 reels and shorts for brands and creators, paced for the scroll.',
     items: [
       { id: '1JcH5T1mpuXH3ifUXoVWq_VKqa9yezTEL', title: 'Anushree Foods', desc: 'Brand reel' },
       { id: '1ga5ufEEv2IWTOYB9L_erQ9csUB8hIrES', title: 'Context Engineering', desc: 'Tech explainer reel' },
@@ -70,39 +57,19 @@ export const CATEGORIES = [
     ],
   },
   {
-    key: 'longform',
-    label: 'Long-Form',
-    code: 'V4',
-    ratio: 'landscape',
-    desc: '16:9 YouTube edits with story, pacing and sound design.',
-    items: [
-      { id: '1HdjIODCI-17kzh2t8mFyCDo04RR-sueX', title: 'Long Form Edit 01' },
-      { id: '1EiJlhuTkkKuqOWXBtIXJgt98QUjBkvDH', title: 'Long Form Edit 02' },
-    ],
-  },
-  {
-    key: 'cinematic',
-    label: 'Cinematic',
-    code: 'V5',
-    ratio: 'landscape',
-    desc: 'Colour, sound and pacing worked like a film.',
-    items: [],
-  },
-  {
     key: 'fanpages',
     label: 'Fan Pages',
-    code: 'V6',
+    code: 'V3',
     ratio: 'portrait',
-    desc: 'Fast-cut, trend-driven edits for fan pages.',
-    items: [],
-  },
-  {
-    key: 'graphic',
-    label: 'Graphic Design',
-    code: 'G1',
-    ratio: 'square',
-    desc: 'Thumbnails, posters and social creatives.',
-    items: [],
+    desc: 'Fast-cut edits for Unacademy fan pages and channels.',
+    items: [
+      { id: '1X-LreFiTHDMxxNaoBsdAyHsesiotETfs', title: 'Unacademy Edit 01' },
+      { id: '1r6TTHx6_2wPlA6Ghu4s0MPqEUDGpKZvo', title: 'Unacademy Edit 02' },
+      { id: '1rpiw3TAeGu9PzwTE-F5FZhatfjt56yoW', title: 'Unacademy Edit 03' },
+      { id: '1vAhVdQX8hYU1w87_BhOHnTON7vw_5xk4', title: 'Unacademy Edit 04' },
+      { id: '1ac72ni_XTuXv_YnlXBG-jcPq_qQWblGR', title: 'Unacademy Edit 05' },
+      { id: '19YwVlfvu3wU838yr4hZ164sS7Zl7qN51', title: 'Unacademy Edit 06' },
+    ],
   },
 ]
 

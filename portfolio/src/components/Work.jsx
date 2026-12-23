@@ -218,8 +218,7 @@ export default function Work() {
             <div>
               <h2 className="work-title">A selection of my best work.</h2>
               <p className="work-lede">
-                Video editing and design across educational, promotional, cinematic and fan-page
-                content. Pick a track and swipe.
+                Long-form YouTube edits, short-form reels and fan-page content. Pick a track and swipe.
               </p>
             </div>
             <a href={FOLDERS.freelance} target="_blank" rel="noreferrer" className="btn-primary">View all</a>
